@@ -2,44 +2,188 @@
 title: Flixer Docs
 description: Install, run, and understand the Flixer media platform
 template: splash
-hero:
-  title: Flixer
-  tagline: Self-host your media library. Set up Flixer, add a library, and start watching.
-  image:
-    file: ../../assets/logo.svg
-    alt: Flixer
-  actions:
-    - text: Get started
-      link: /getting-started/quick-start
-      icon: right-arrow
-    - text: Get help
-      link: /operations/troubleshooting
-      variant: secondary
 ---
 
-export const rawBase = import.meta.env.BASE_URL ?? '/';
-export const base = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
-export const withBase = (p) => (p.startsWith('http') ? p : `${base}${p}`);
+export const rawBase = import.meta.env.BASE_URL ?? "/";
+export const base = rawBase.endsWith("/") ? rawBase.slice(0, -1) : rawBase;
+export const withBase = (p) => (p.startsWith("http") ? p : `${base}${p}`);
 
 export const services = [
-  { tag: 'Backend', name: 'flixer', to: '/flixer/overview', text: 'Accounts, libraries, settings, playback authorization, and administration.' },
-  { tag: 'Web app', name: 'flixer-web', to: '/flixer-web/overview', text: 'Browse your library, manage your account, and play media.' },
-  { tag: 'Playback', name: 'flixer-streamer', to: '/flixer-streamer/overview', text: 'Delivers authorized media and handles playback conversion.' },
-  { tag: 'Library scans', name: 'flixer-indexer', to: '/flixer-indexer/overview', text: 'Finds media and adds metadata and artwork to your library.' },
-  { tag: 'Logging', name: 'flixer-logger', to: '/flixer-logger/overview', text: 'Collects structured service events for search and troubleshooting.' },
-  { tag: 'Updates', name: 'flixer-updater', to: 'https://github.com/flixermedia/flixer-updater', text: 'Handles in-dashboard updates, backups, and rollback.' },
-  { tag: 'Optional', name: 'flixer-ai', to: '/flixer-ai/overview', text: 'Adds recommendations when the optional AI profile is enabled.' },
-  { tag: 'Catalogue', name: 'flixer-plugins', to: '/flixer-plugins/overview', text: 'Official catalogue and schemas for Flixer plugins.' },
-  { tag: 'Independent', name: 'flixer-cloud', to: 'https://github.com/flixermedia/flixer-cloud', text: 'A separate public website, not part of the self-hosted server.' },
-  { tag: 'Docs', name: 'flixer-docs', to: '/ecosystem', text: 'Repository guide to the Flixer services and supporting projects.' },
+  {
+    tag: "Backend",
+    name: "flixer",
+    to: "/flixer/overview",
+    text: "Accounts, libraries, settings, playback authorization, and administration.",
+  },
+  {
+    tag: "Web app",
+    name: "flixer-web",
+    to: "/flixer-web/overview",
+    text: "Browse your library, manage your account, and play media.",
+  },
+  {
+    tag: "Playback",
+    name: "flixer-streamer",
+    to: "/flixer-streamer/overview",
+    text: "Delivers authorized media and handles playback conversion.",
+  },
+  {
+    tag: "Library scans",
+    name: "flixer-indexer",
+    to: "/flixer-indexer/overview",
+    text: "Finds media and adds metadata and artwork to your library.",
+  },
+  {
+    tag: "Logging",
+    name: "flixer-logger",
+    to: "/flixer-logger/overview",
+    text: "Collects structured service events for search and troubleshooting.",
+  },
+  {
+    tag: "Updates",
+    name: "flixer-updater",
+    to: "https://github.com/flixermedia/flixer-updater",
+    text: "Handles in-dashboard updates, backups, and rollback.",
+  },
+  {
+    tag: "Optional",
+    name: "flixer-ai",
+    to: "/flixer-ai/overview",
+    text: "Adds recommendations when the optional AI profile is enabled.",
+  },
+  {
+    tag: "Catalogue",
+    name: "flixer-plugins",
+    to: "/flixer-plugins/overview",
+    text: "Official catalogue and schemas for Flixer plugins.",
+  },
+  {
+    tag: "Independent",
+    name: "flixer-cloud",
+    to: "https://github.com/flixermedia/flixer-cloud",
+    text: "A separate public website, not part of the self-hosted server.",
+  },
+  {
+    tag: "Docs",
+    name: "flixer-docs",
+    to: "/ecosystem",
+    text: "Repository guide to the Flixer services and supporting projects.",
+  },
 ];
 
-<div class="card-grid not-content">
-  {services.map((service) => (
-    <a class="card-flixer" href={withBase(service.to)}>
-      <span class="tag">{service.tag}</span>
-      <h3>{service.name}</h3>
-      <p>{service.text}</p>
-    </a>
-  ))}
+<div class="flixer-hero not-content">
+  <div class="flixer-wrap">
+    <p class="flixer-kicker">Self-Hosted Media Platform</p>
+    <h1>Your media, your server, <span>your rules.</span></h1>
+    <p class="flixer-lede">
+      Install, configure, and run the Flixer stack. Set up your server, add your libraries, and stream across web, mobile, and TV.
+    </p>
+    <div class="flixer-actions">
+      <a class="flixer-btn flixer-btn-primary" href={withBase('/getting-started/quick-start')}>
+        Get started <span aria-hidden="true">→</span>
+      </a>
+      <a class="flixer-btn flixer-btn-ghost" href={withBase('/architecture/overview')}>Architecture</a>
+      <a class="flixer-btn flixer-btn-ghost" href={withBase('/operations/troubleshooting')}>Troubleshooting</a>
+    </div>
+
+    <dl class="flixer-facts">
+      <div>
+        <dt>10+</dt>
+        <dd>Focused services &amp; tools</dd>
+      </div>
+      <div>
+        <dt>Multi</dt>
+        <dd>Docker, APT &amp; Proxmox LXC</dd>
+      </div>
+      <div>
+        <dt>Go + TS</dt>
+        <dd>Fast streaming &amp; typed API</dd>
+      </div>
+      <div>
+        <dt>0</dt>
+        <dd>External telemetry required</dd>
+      </div>
+    </dl>
+
+  </div>
 </div>
+
+<section id="install" class="flixer-band not-content">
+  <div class="flixer-wrap flixer-install-grid">
+    <div>
+      <p class="flixer-kicker">Quick Start</p>
+      <h2 class="flixer-display">Up and running in minutes.</h2>
+      <p class="flixer-lede">
+        Use the official installer for Docker Compose, or deploy native Debian/Ubuntu packages from <a href="https://apt.flixer.dev">apt.flixer.dev</a>.
+      </p>
+      <ol class="flixer-steps">
+        <li>
+          <span class="flixer-steps-num">01</span>
+          <div>
+            <strong>Run the installer</strong>
+            <p>Downloads the stack, configures storage paths, and starts the services.</p>
+          </div>
+        </li>
+        <li>
+          <span class="flixer-steps-num">02</span>
+          <div>
+            <strong>Complete the setup wizard</strong>
+            <p>Connect PostgreSQL and Redis and create your administrator account.</p>
+          </div>
+        </li>
+        <li>
+          <span class="flixer-steps-num">03</span>
+          <div>
+            <strong>Add your media libraries</strong>
+            <p>Point Flixer at local folders or managed network shares (SMB, NFS, WebDAV, S3).</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="flixer-term">
+      <div class="flixer-term-bar">
+        <span>Linux / macOS (Docker)</span>
+        <span>get.flixer.dev</span>
+        <div class="flixer-term-tabs" role="tablist">
+          <button role="tab" type="button" aria-selected="true" class="on" data-docs-tab="docker">Docker</button>
+          <button role="tab" type="button" aria-selected="false" data-docs-tab="baremetal">Baremetal</button>
+        </div>
+        <button class="flixer-term-copy" type="button" id="docs-copy-btn">Copy</button>
+      </div>
+      <pre><code>$ curl -fsSL https://get.flixer.dev | bash</code></pre>
+      <pre><code id="docs-install-code"><span class="prompt">$</span> {'curl -fsSL https://get.flixer.dev | bash'}</code></pre>
+      <p class="flixer-term-hint" id="docs-install-hint">Linux &amp; macOS with Docker Compose. Pass --no-ai to skip flixer-ai.</p>
+      <div class="flixer-term-foot">
+        <a href={withBase('/getting-started/quick-start')}>Full installation guide →</a>
+        <span>Windows WSL 2, Baremetal &amp; Proxmox supported</span>
+        <span>Windows WSL 2 &amp; Proxmox LXC supported</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="ecosystem" class="flixer-band not-content">
+  <div class="flixer-wrap">
+    <p class="flixer-kicker">Ecosystem</p>
+    <h2 class="flixer-display">Explore the platform.</h2>
+    <p class="flixer-lede">
+      Each service in the Flixer stack has a focused responsibility. Browse the documentation by component below.
+    </p>
+
+    <div class="card-grid">
+      {services.map((service) => (
+        <a class="card-flixer" href={withBase(service.to)}>
+          <div>
+            <span class="tag">{service.tag}</span>
+            <h3>{service.name}</h3>
+            <p>{service.text}</p>
+          </div>
+          <span class="card-go">Read docs →</span>
+        </a>
+      ))}
+    </div>
+
+  </div>
+</section>

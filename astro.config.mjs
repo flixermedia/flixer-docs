@@ -26,6 +26,8 @@ export default defineConfig({
 			customCss: ['./src/styles/custom.css'],
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 4 },
 			components: {
+				Header: './src/components/Header.astro',
+				PageFrame: './src/components/PageFrame.astro',
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				Footer: './src/components/Footer.astro',
 			},

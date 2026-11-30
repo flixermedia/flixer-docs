@@ -1,0 +1,153 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import MobileMenuToggle from '@astrojs/starlight/components/MobileMenuToggle.astro';
+import logo from '../assets/logo.svg';
+
+const rawBase = import.meta.env.BASE_URL ?? '/';
+const base = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
+const withBase = (path: string) => `${base}${path}`;
+const hasSidebar = Astro.locals.starlightRoute?.hasSidebar ?? false;
+---
+
+<header class="flixer-bar">
+	<div class="flixer-bar-inner">
+		<div class="flixer-bar-left">
+			{hasSidebar && <MobileMenuToggle />}
+			<a class="flixer-brand" href={withBase('/')} aria-label="Flixer Docs home">
+				<img src={logo.src} alt="" width="28" height="28" />
+				<span class="flixer-brand-name">flixer</span>
+				<span class="flixer-brand-tag">docs</span>
+			</a>
+		</div>
+
+		<nav class="flixer-nav" aria-label="Primary navigation">
+			<div class="flixer-nav-links">
+				<a href={withBase('/getting-started/quick-start')}>Quick Start</a>
+				<a href={withBase('/architecture/overview')}>Architecture</a>
+				<a href={withBase('/ecosystem')}>Ecosystem</a>
+				<a href="https://flixer.dev" rel="noopener">Cloud</a>
+				<a href="https://github.com/flixermedia" rel="noopener">GitHub</a>
+			</div>
+			<div class="flixer-nav-actions">
+				<Search />
+				<a class="flixer-header-cta" href={withBase('/getting-started/quick-start')}>Get started</a>
+			</div>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.flixer-bar {
+		width: 100%;
+		height: 100%;
+		background: color-mix(in srgb, var(--flixer-background) 82%, transparent);
+		backdrop-filter: blur(14px);
+	}
+
+	.flixer-bar-inner {
+		display: flex;
+		width: min(1200px, calc(100% - 48px));
+		height: 64px;
+		margin-inline: auto;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+	}
+
+	.flixer-bar-left {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-shrink: 0;
+	}
+
+	.flixer-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		text-decoration: none;
+		color: var(--flixer-text);
+	}
+
+	.flixer-brand img {
+		border-radius: 12px;
+	}
+
+	.flixer-brand-name {
+		font-size: 20px;
+		font-weight: 700;
+		letter-spacing: -0.05em;
+	}
+
+	.flixer-brand-tag {
+		padding: 2px 7px;
+		border: 1px solid var(--flixer-line-strong);
+		border-radius: 12px;
+		color: var(--flixer-muted);
+		font-family: var(--sl-font-mono);
+		font-size: 10px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.flixer-nav {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+	}
+
+	.flixer-nav-links {
+		display: flex;
+		align-items: center;
+		gap: 22px;
+	}
+
+	.flixer-nav-links a {
+		color: var(--flixer-muted);
+		font-size: 13px;
+		font-weight: 500;
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+
+	.flixer-nav-links a:hover {
+		color: #fff;
+	}
+
+	.flixer-nav-actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-left: auto;
+	}
+
+	.flixer-header-cta {
+		display: inline-flex;
+		min-height: 36px;
+		padding-inline: 14px;
+		align-items: center;
+		justify-content: center;
+		border-radius: 12px;
+		background: var(--flixer-primary);
+		color: #fff;
+		font-size: 13px;
+		font-weight: 600;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: background 0.15s ease;
+	}
+
+	.flixer-header-cta:hover {
+		background: #8654e8;
+		color: #fff;
+	}
+
+	@media (max-width: 900px) {
+		.flixer-nav-links,
+		.flixer-header-cta {
+			display: none;
+		}
+	}
+</style>

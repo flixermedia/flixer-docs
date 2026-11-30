@@ -1,100 +1,139 @@
 /*
- * Flixer theme for Astro Starlight: mirrors the design tokens in flixer-web/src/tailwind.css.
+ * Flixer theme for Astro Starlight: mirrors the design tokens and layout of flixer-cloud.
  */
 :root,
 :root[data-theme='light'] {
-	--flixer-background: #f5f4fa;
+	--flixer-background: #f5f7fb;
 	--flixer-surface: #ffffff;
-	--flixer-border: #dcd9e8;
-	--flixer-primary: #6a3bc9;
-	--flixer-secondary: #4b5ed6;
-	--flixer-accent: #6d3fd0;
+	--flixer-surface-raised: #f0f4fa;
+	--flixer-border: #d8e0ec;
+	--flixer-line: rgb(11 17 26 / 8%);
+	--flixer-line-strong: rgb(11 17 26 / 16%);
+	--flixer-primary: #7653cf;
+	--flixer-secondary: #546bda;
+	--flixer-accent: #6842c8;
 	--flixer-cyan: #0e8fa0;
-	--flixer-text: #1c1b29;
-	--flixer-muted: #5f5d72;
+	--flixer-text: #101722;
+	--flixer-muted: #556377;
 
 	--sl-font: 'Segoe UI', system-ui, sans-serif;
+	--sl-font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
 	--sl-color-accent-low: #efe9fb;
-	--sl-color-accent: #6a3bc9;
+	--sl-color-accent: #7653cf;
 	--sl-color-accent-high: #4a2a8e;
-	--sl-color-white: #1c1b29;
-	--sl-color-gray-1: #2a283b;
-	--sl-color-gray-2: #434157;
-	--sl-color-gray-3: #5f5d72;
-	--sl-color-gray-4: #8d8b9e;
-	--sl-color-gray-5: #dcd9e8;
-	--sl-color-gray-6: #efedf7;
-	--sl-color-gray-7: #f5f4fa;
+	--sl-color-white: #101722;
+	--sl-color-gray-1: #1e293b;
+	--sl-color-gray-2: #334155;
+	--sl-color-gray-3: #556377;
+	--sl-color-gray-4: #8795a8;
+	--sl-color-gray-5: #d8e0ec;
+	--sl-color-gray-6: #eef2f8;
+	--sl-color-gray-7: #f5f7fb;
 	--sl-color-black: #ffffff;
 	--sl-color-bg: var(--flixer-background);
-	--sl-color-bg-nav: color-mix(in srgb, var(--flixer-surface) 85%, transparent);
+	--sl-color-bg-nav: color-mix(in srgb, var(--flixer-background) 85%, transparent);
 	--sl-color-bg-sidebar: var(--flixer-surface);
 	--sl-color-hairline: var(--flixer-border);
 	--sl-color-hairline-light: var(--flixer-border);
 }
 
 :root[data-theme='dark'] {
-	--flixer-background: #080811;
-	--flixer-surface: #14131d;
-	--flixer-border: #292735;
-	--flixer-primary: #7645d7;
-	--flixer-secondary: #5366e7;
-	--flixer-accent: #a789ff;
-	--flixer-cyan: #4bd9e8;
-	--flixer-text: #f4f2fb;
-	--flixer-muted: #9492a4;
+	--flixer-background: #0b111a;
+	--flixer-surface: #141d2a;
+	--flixer-surface-raised: #1a2636;
+	--flixer-border: #29384a;
+	--flixer-line: rgb(255 255 255 / 8%);
+	--flixer-line-strong: rgb(255 255 255 / 16%);
+	--flixer-primary: #7653cf;
+	--flixer-secondary: #546bda;
+	--flixer-accent: #b39cff;
+	--flixer-cyan: #5dc5d5;
+	--flixer-text: #f0f3f8;
+	--flixer-muted: #a0acbc;
 
+	--sl-nav-height: 4rem;
 	--sl-color-accent-low: #231942;
-	--sl-color-accent: #7645d7;
-	--sl-color-accent-high: #a789ff;
-	--sl-color-white: #f4f2fb;
-	--sl-color-gray-1: #e4e1f0;
-	--sl-color-gray-2: #c2bfd1;
-	--sl-color-gray-3: #9492a4;
-	--sl-color-gray-4: #5e5c6e;
-	--sl-color-gray-5: #292735;
-	--sl-color-gray-6: #1c1a28;
-	--sl-color-gray-7: #14131d;
-	--sl-color-black: #080811;
+	--sl-color-accent: #7653cf;
+	--sl-color-accent-high: #b39cff;
+	--sl-color-white: #f0f3f8;
+	--sl-color-gray-1: #dbe3ee;
+	--sl-color-gray-2: #b8c4d4;
+	--sl-color-gray-3: #a0acbc;
+	--sl-color-gray-4: #5f6f85;
+	--sl-color-gray-5: #29384a;
+	--sl-color-gray-6: #1a2636;
+	--sl-color-gray-7: #141d2a;
+	--sl-color-black: #0b111a;
 	--sl-color-bg: var(--flixer-background);
-	--sl-color-bg-nav: color-mix(in srgb, var(--flixer-surface) 80%, transparent);
+	--sl-color-bg-nav: color-mix(in srgb, var(--flixer-background) 82%, transparent);
 	--sl-color-bg-sidebar: var(--flixer-surface);
-	--sl-color-hairline: var(--flixer-border);
-	--sl-color-hairline-light: var(--flixer-border);
+	--sl-color-hairline: var(--flixer-line);
+	--sl-color-hairline-light: var(--flixer-line);
 }
 
 [data-theme='dark'] body {
+	background-color: var(--flixer-background);
 	background-image:
-		radial-gradient(60rem 30rem at 85% -10%, rgba(118, 69, 215, 0.18), transparent 60%),
-		radial-gradient(45rem 25rem at -5% 0%, rgba(83, 102, 231, 0.12), transparent 60%);
+		radial-gradient(ellipse at 74% 14%, rgb(91 65 163 / 12%), transparent 31rem),
+		radial-gradient(ellipse at 7% 66%, rgb(33 88 125 / 8%), transparent 28rem);
 	background-attachment: fixed;
 }
 
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+::selection {
+	color: #fff;
+	background: #7645d7;
+}
+
 header.header {
+	padding: 0;
+	border-bottom: 1px solid var(--flixer-line);
+	background: transparent;
 	backdrop-filter: blur(14px);
 }
 
+.site-title {
+	font-weight: 700;
+	letter-spacing: -0.04em;
+}
+
 .site-title img {
-	border-radius: 0.4rem;
+	border-radius: 10px;
+}
+
+.sl-markdown-content pre:not(.mermaid) {
+	background: #07070e !important;
+	border: 1px solid var(--flixer-line-strong);
+	border-radius: 12px;
 }
 
 .sl-markdown-content table {
 	display: table;
 	width: 100%;
-	border-radius: 0.5rem;
+	border-radius: 12px;
 	overflow: hidden;
 }
 
 .sl-markdown-content table th {
-	background: color-mix(in srgb, var(--flixer-primary) 12%, transparent);
+	background: color-mix(in srgb, var(--flixer-primary) 14%, transparent);
 	text-align: left;
 }
 
 .mermaid-wrapper {
 	margin: 1.5rem 0;
 	padding: 1rem;
-	border: 1px solid var(--flixer-border);
-	border-radius: 0.5rem;
+	border: 1px solid var(--flixer-line-strong);
+	border-radius: 12px;
 	background: var(--flixer-surface);
 	overflow-x: auto;
 	text-align: center;
@@ -106,61 +145,429 @@ header.header {
 	border: none;
 }
 
-/* Landing page */
-.hero h1 {
-	font-weight: 800;
-	background: linear-gradient(110deg, #a789ff 10%, #4bd9e8 90%);
+/* Splash landing page (mirrors flixer-cloud HomePage) */
+.main-frame:has(.flixer-hero) .main-pane,
+.main-frame:has(.flixer-hero) main {
+	width: 100%;
+	max-width: 100%;
+	padding-bottom: 0 !important;
+	margin-bottom: 0 !important;
+}
+
+.main-frame:has(.flixer-hero) .content-panel {
+	padding: 0;
+	border-top: 0;
+}
+
+.main-frame:has(.flixer-hero) .content-panel:has(> .sl-container > h1#_top) {
+	display: none;
+}
+
+.main-frame:has(.flixer-hero) .sl-container {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.main-frame:has(.flixer-hero) .sl-markdown-content {
+	margin-top: 0;
+}
+
+.main-frame:has(.flixer-hero) .sl-markdown-content > * {
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+}
+
+.flixer-wrap {
+	width: min(1200px, calc(100% - 48px));
+	margin-inline: auto;
+}
+
+.flixer-kicker {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 18px;
+	color: var(--flixer-accent);
+	font-family: var(--sl-font-mono);
+	font-size: 12px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.flixer-kicker::before {
+	width: 18px;
+	height: 1px;
+	background: currentcolor;
+	content: '';
+}
+
+.flixer-hero {
+	padding-top: clamp(56px, 8vw, 104px);
+	background:
+		radial-gradient(60% 50% at 80% 0%, rgb(118 69 215 / 16%), transparent 70%),
+		radial-gradient(40% 40% at 0% 30%, rgb(75 217 232 / 6%), transparent 70%);
+}
+
+.flixer-hero h1 {
+	margin: 0;
+	font-size: clamp(40px, 7vw, 88px);
+	font-weight: 700;
+	letter-spacing: -0.045em;
+	line-height: 1;
+	color: var(--flixer-text);
+}
+
+.flixer-hero h1 span {
+	display: block;
+	background: linear-gradient(110deg, #b39cff, #5dc5d5 75%);
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
 }
 
+.flixer-lede {
+	max-width: 58ch;
+	margin: 20px 0 0;
+	color: var(--flixer-muted);
+	font-size: 17px;
+	line-height: 1.65;
+}
+
+.flixer-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 32px;
+}
+
+.flixer-btn {
+	display: inline-flex;
+	min-height: 46px;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding-inline: 20px;
+	border: 1px solid transparent;
+	border-radius: 12px;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.flixer-btn:hover {
+	text-decoration: none;
+}
+
+.flixer-btn-primary {
+	background: var(--flixer-primary);
+	color: #fff;
+}
+
+.flixer-btn-primary:hover {
+	background: #8654e8;
+	color: #fff;
+}
+
+.flixer-btn-ghost {
+	border-color: var(--flixer-line-strong);
+	color: var(--flixer-text);
+}
+
+.flixer-btn-ghost:hover {
+	border-color: rgb(255 255 255 / 34%);
+	background: rgb(255 255 255 / 4%);
+	color: var(--flixer-text);
+}
+
+.flixer-facts {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	margin: clamp(48px, 7vw, 88px) 0 0;
+	border: 1px solid var(--flixer-line-strong);
+	border-bottom: 0;
+	border-radius: 12px 12px 0 0;
+	background: rgb(20 29 42 / 65%);
+	overflow: hidden;
+}
+
+.flixer-facts div {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+	padding: 22px 24px;
+	border-left: 1px solid var(--flixer-line);
+}
+
+.flixer-facts div:first-child {
+	border-left: 0;
+}
+
+.flixer-facts dt {
+	font-size: 30px;
+	font-weight: 700;
+	letter-spacing: -0.05em;
+	color: var(--flixer-text);
+	white-space: nowrap;
+}
+
+.flixer-facts dd {
+	margin: 0;
+	color: var(--flixer-muted);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.flixer-band {
+	margin-top: 0 !important;
+	padding-block: clamp(72px, 10vw, 128px);
+	border-top: 1px solid var(--flixer-line);
+}
+
+.flixer-display {
+	margin: 0;
+	font-size: clamp(34px, 5vw, 56px);
+	font-weight: 700;
+	letter-spacing: -0.045em;
+	line-height: 1.04;
+	color: var(--flixer-text);
+}
+
+.flixer-install-grid {
+	display: grid;
+	grid-template-columns: 1fr 1.05fr;
+	gap: clamp(32px, 5vw, 72px);
+	align-items: start;
+}
+
+.flixer-steps {
+	display: grid;
+	margin: 32px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.flixer-steps li {
+	display: grid;
+	grid-template-columns: 36px 1fr;
+	gap: 8px;
+	padding: 16px 0;
+	border-top: 1px solid var(--flixer-line);
+}
+
+.flixer-steps-num {
+	color: var(--flixer-accent);
+	font-family: var(--sl-font-mono);
+	font-size: 13px;
+	padding-top: 2px;
+}
+
+.flixer-steps strong {
+	color: var(--flixer-text);
+	font-size: 16px;
+}
+
+.flixer-steps p {
+	margin: 4px 0 0;
+	color: var(--flixer-muted);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.flixer-term {
+	overflow: hidden;
+	border: 1px solid var(--flixer-line-strong);
+	border-radius: 12px;
+	background: #07070e;
+}
+
+.flixer-term-tabs {
+	display: flex;
+}
+
+.flixer-term-tabs button {
+	padding: 13px 18px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: var(--flixer-muted);
+	font-family: var(--sl-font);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.flixer-term-tabs button.on {
+	border-color: var(--flixer-accent);
+	color: #fff;
+}
+
+.flixer-term-copy {
+	padding: 6px 12px;
+	border: 1px solid var(--flixer-line-strong);
+	border-radius: 6px;
+	background: none;
+	color: var(--flixer-text);
+	font-family: var(--sl-font-mono);
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.flixer-term-copy:hover {
+	border-color: var(--flixer-accent);
+	color: #fff;
+}
+
+.flixer-term-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 10px 0 0;
+	border-bottom: 1px solid var(--flixer-line);
+	background: var(--flixer-surface);
+	font-family: var(--sl-font-mono);
+	font-size: 12px;
+	color: var(--flixer-muted);
+}
+
+.flixer-term-hint {
+	margin: 0;
+	padding: 0 22px 18px;
+	color: var(--flixer-muted);
+	font-size: 13px;
+}
+
+.flixer-term pre {
+	margin: 0 !important;
+	padding: 20px 22px;
+	border: 0 !important;
+	background: transparent !important;
+	color: #e6edf3;
+	font-family: var(--sl-font-mono);
+	font-size: 13.5px;
+	overflow-x: auto;
+}
+
+.flixer-term .prompt {
+	color: var(--flixer-cyan);
+	user-select: none;
+}
+
+.flixer-term-foot {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 14px 22px;
+	border-top: 1px solid var(--flixer-line);
+	background: color-mix(in srgb, var(--flixer-surface) 55%, transparent);
+	font-size: 13px;
+	color: var(--flixer-muted);
+}
+
+.flixer-term-foot a {
+	color: var(--flixer-accent);
+	font-weight: 600;
+	text-decoration: none;
+}
+
 .card-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-	gap: 1rem;
-	max-width: 72rem;
-	margin: 0 auto;
-	padding: 0 1rem 3rem;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+	margin-top: 36px;
 }
 
 .card-flixer {
-	display: block;
-	padding: 1.25rem;
-	border: 1px solid var(--flixer-border);
-	border-radius: 0.75rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 22px;
+	border: 1px solid var(--flixer-line-strong);
+	border-radius: 12px;
 	background: var(--flixer-surface);
 	color: inherit;
 	text-decoration: none;
-	transition:
-		border-color 0.15s,
-		transform 0.15s;
+	transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
 
 .card-flixer:hover {
-	border-color: var(--flixer-primary);
+	border-color: color-mix(in srgb, var(--flixer-accent) 55%, transparent);
+	background: var(--flixer-surface-raised);
 	transform: translateY(-2px);
 	text-decoration: none;
 	color: inherit;
 }
 
 .card-flixer h3 {
-	margin: 0.25rem 0 0.4rem;
-	color: var(--flixer-accent);
-	font-size: 1.15rem;
+	margin: 6px 0 8px;
+	color: var(--flixer-text);
+	font-size: 17px;
+	font-weight: 600;
 }
 
 .card-flixer p {
 	margin: 0;
 	color: var(--flixer-muted);
-	font-size: 0.92rem;
+	font-size: 13.5px;
+	line-height: 1.55;
 }
 
 .card-flixer .tag {
-	font-size: 0.72rem;
+	font-family: var(--sl-font-mono);
+	font-size: 11px;
 	text-transform: uppercase;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.05em;
 	color: var(--flixer-cyan);
 	font-weight: 600;
 }
 
+.card-flixer .card-go {
+	color: var(--flixer-accent);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+@media (min-width: 72rem) {
+	.right-sidebar {
+		position: sticky !important;
+		top: var(--sl-nav-height) !important;
+		padding-top: 0 !important;
+		height: calc(100vh - var(--sl-nav-height)) !important;
+	}
+}
+
+@media (max-width: 960px) {
+	.flixer-install-grid {
+		grid-template-columns: 1fr;
+	}
+	.card-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.flixer-facts {
+		grid-template-columns: 1fr 1fr;
+	}
+	.flixer-facts div:nth-child(3) {
+		border-left: 0;
+	}
+	.flixer-facts div:nth-child(n + 3) {
+		border-top: 1px solid var(--flixer-line);
+	}
+}
+
+@media (max-width: 520px) {
+	.card-grid {
+		grid-template-columns: 1fr;
+	}
+	.flixer-facts {
+		grid-template-columns: 1fr;
+	}
+	.flixer-facts div {
+		border-left: 0;
+		border-top: 1px solid var(--flixer-line);
+	}
+	.flixer-facts div:first-child {
+		border-top: 0;
+	}
+}
