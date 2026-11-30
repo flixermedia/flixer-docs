@@ -1,52 +1,62 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/flixermedia/flixer/main/resources/logo/flixer-logo.png" alt="Flixer logo" width="112" />
+
 # Flixer Docs
 
-The source for the Flixer documentation site, built with Astro Starlight and
-published to GitHub Pages.
+**Platform documentation for Flixer, built with Astro Starlight.**
+
+[Flixer](https://github.com/flixermedia/flixer) · [Live Docs](https://docs.flixer.dev) · [Report an issue](https://github.com/flixermedia/flixer-docs/issues)
+
+</div>
+
+---
+
+> [!NOTE]
+> **Role in Flixer:** Source for [docs.flixer.dev](https://docs.flixer.dev), published via GitHub Pages. For product installation, start with [Flixer](https://github.com/flixermedia/flixer) or [get.flixer.dev](https://get.flixer.dev).
 
 ## Run locally
 
-Requires Node.js 20 or later.
+Requires Node.js 20+:
 
 ```bash
 npm ci
 npm start
 ```
 
-Open the local URL printed by Astro. To build and preview the production site:
+Build and preview the production site (`DOCS_URL` and `DOCS_BASE_URL` override the site URL and base path):
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The build is written to `dist/`. `DOCS_URL` and `DOCS_BASE_URL` can override
-the site URL and base path when needed.
+Run `npm run build` and `npm run typecheck` before submitting changes.
 
-## Where things live
+## Structure
 
-- `src/content/docs/` — guides and service references.
-- `src/content/docs/index.mdx` — documentation landing page.
-- `src/styles/custom.css` — site theme.
-- `src/components/` — Starlight overrides (theme default and footer).
-- `astro.config.mjs` — site and navigation settings.
+- `src/content/docs/` — Guides and service references (`index.mdx` is the landing page).
+- `src/styles/custom.css` — Site theme.
+- `src/components/` — Starlight component overrides.
+- `astro.config.mjs` — Site and navigation configuration.
 - `.github/workflows/deploy.yml` — GitHub Pages build and deployment.
 
-Edit the source in `src/content/docs/`; `dist/` is generated and should not be
-committed. Before submitting changes, run `npm run build` and `npm run typecheck`
-to verify the site builds cleanly.
+## Ecosystem
 
-For product installation and administration, start with the
-[Flixer quick start](https://docs.flixer.dev/getting-started/quick-start).
-The official installers are served from
-[get.flixer.dev](https://get.flixer.dev). For source code and the complete
-component list, see the [Flixer ecosystem guide](https://docs.flixer.dev/ecosystem)
-and the relevant repositories:
-[Flixer](https://github.com/flixermedia/flixer),
-[Web](https://github.com/flixermedia/flixer-web),
-[Streamer](https://github.com/flixermedia/flixer-streamer),
-[Indexer](https://github.com/flixermedia/flixer-indexer),
-[Updater](https://github.com/flixermedia/flixer-updater),
-[AI](https://github.com/flixermedia/flixer-ai),
-[Plugins](https://github.com/flixermedia/flixer-plugins), and
-[Logger](https://github.com/flixermedia/flixer-logger), plus the independent
-[Flixer Cloud](https://github.com/flixermedia/flixer-cloud) website.
+Part of the [Flixer](https://github.com/flixermedia/flixer) platform. See the [ecosystem guide](https://docs.flixer.dev/ecosystem) for all services.
+
+## Contributing
+
+Documentation improvements and pull requests are welcome. Open an [issue](https://github.com/flixermedia/flixer-docs/issues) or submit a pull request against `src/content/docs/` (do not commit `dist/`).
+
+## Licence
+
+Check the applicable licence for this component before redistributing it.
+
+---
+
+<div align="center">
+
+**Your media. Your server. Your rules.**
+
+</div>
