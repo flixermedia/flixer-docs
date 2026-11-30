@@ -1,0 +1,125 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const rawBase = import.meta.env.BASE_URL ?? '/';
+const base = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
+const withBase = (path: string) => `${base}${path}`;
+---
+
+<Default />
+
+<footer class="flixer-footer">
+	<div class="flixer-footer-columns">
+		<div>
+			<h4>Services</h4>
+			<ul>
+				<li><a href={withBase('/architecture/overview')}>Architecture</a></li>
+				<li><a href={withBase('/ecosystem')}>Flixer ecosystem</a></li>
+				<li><a href={withBase('/flixer/overview')}>Backend</a></li>
+				<li><a href={withBase('/flixer-web/overview')}>Web app</a></li>
+				<li><a href={withBase('/flixer-streamer/overview')}>Streamer</a></li>
+				<li><a href={withBase('/flixer-indexer/overview')}>Indexer</a></li>
+				<li><a href={withBase('/flixer-ai/overview')}>AI</a></li>
+				<li><a href={withBase('/flixer-logger/overview')}>Logger</a></li>
+				<li><a href={withBase('/flixer-plugins/overview')}>Plugins</a></li>
+			</ul>
+		</div>
+		<div>
+			<h4>Guides</h4>
+			<ul>
+				<li><a href={withBase('/getting-started/quick-start')}>Quick start</a></li>
+				<li><a href={withBase('/operations/environment-variables')}>Configuration</a></li>
+				<li><a href={withBase('/operations/troubleshooting')}>Troubleshooting</a></li>
+				<li><a href={withBase('/reference/glossary')}>Glossary</a></li>
+			</ul>
+		</div>
+	</div>
+	<p class="flixer-footer-copyright">Flixer documentation, built with Astro Starlight.</p>
+</footer>
+
+<script>
+	import mermaid from 'mermaid';
+
+	async function renderMermaidDiagrams() {
+		const blocks = document.querySelectorAll<HTMLElement>('pre.mermaid[data-mermaid]');
+		if (blocks.length === 0) return;
+
+		const isDark = document.documentElement.dataset.theme !== 'light';
+		mermaid.initialize({
+			startOnLoad: false,
+			theme: isDark ? 'dark' : 'neutral',
+		});
+
+		for (const block of blocks) {
+			const encoded = block.getAttribute('data-mermaid');
+			if (!encoded) continue;
+			block.removeAttribute('data-processed');
+			block.textContent = decodeURIComponent(encoded);
+		}
+
+		await mermaid.run({ nodes: blocks });
+	}
+
+	renderMermaidDiagrams();
+
+	const observer = new MutationObserver((mutations) => {
+		for (const m of mutations) {
+			if (m.attributeName === 'data-theme') {
+				renderMermaidDiagrams();
+				break;
+			}
+		}
+	});
+	observer.observe(document.documentElement, { attributes: true });
+</script>
+
+<style>
+	.flixer-footer {
+		margin-top: 2.5rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--flixer-border);
+		color: var(--flixer-muted);
+		font-size: 0.875rem;
+	}
+
+	.flixer-footer-columns {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+		gap: 2rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.flixer-footer h4 {
+		margin: 0 0 0.75rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--flixer-text);
+	}
+
+	.flixer-footer ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	.flixer-footer a {
+		color: var(--flixer-muted);
+		text-decoration: none;
+	}
+
+	.flixer-footer a:hover {
+		color: var(--flixer-accent);
+		text-decoration: underline;
+	}
+
+	.flixer-footer-copyright {
+		margin: 0;
+		padding-top: 1rem;
+		border-top: 1px solid var(--flixer-border);
+		font-size: 0.8rem;
+	}
+</style>

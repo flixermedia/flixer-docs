@@ -1,6 +1,6 @@
 # Flixer Docs
 
-The source for the Flixer documentation site, built with Docusaurus and
+The source for the Flixer documentation site, built with Astro Starlight and
 published to GitHub Pages.
 
 ## Run locally
@@ -12,27 +12,28 @@ npm ci
 npm start
 ```
 
-Open the local URL printed by Docusaurus. To build and preview the production
-site:
+Open the local URL printed by Astro. To build and preview the production site:
 
 ```bash
 npm run build
-npm run serve
+npm run preview
 ```
 
-The build is written to `build/`. `DOCS_URL` and `DOCS_BASE_URL` can override
+The build is written to `dist/`. `DOCS_URL` and `DOCS_BASE_URL` can override
 the site URL and base path when needed.
 
 ## Where things live
 
-- `docs/` — guides and service references.
-- `src/pages/index.tsx` — documentation landing page.
-- `src/css/custom.css` — site theme.
-- `docusaurus.config.ts` and `sidebars.ts` — site and navigation settings.
+- `src/content/docs/` — guides and service references.
+- `src/content/docs/index.mdx` — documentation landing page.
+- `src/styles/custom.css` — site theme.
+- `src/components/` — Starlight overrides (theme default and footer).
+- `astro.config.mjs` — site and navigation settings.
 - `.github/workflows/deploy.yml` — GitHub Pages build and deployment.
 
-Edit the source in `docs/`; `build/` is generated and should not be committed.
-Before submitting changes, run `npm run build` to catch broken links.
+Edit the source in `src/content/docs/`; `dist/` is generated and should not be
+committed. Before submitting changes, run `npm run build` and `npm run typecheck`
+to verify the site builds cleanly.
 
 For product installation and administration, start with the
 [Flixer quick start](https://docs.flixer.dev/getting-started/quick-start).

@@ -1,0 +1,166 @@
+/*
+ * Flixer theme for Astro Starlight: mirrors the design tokens in flixer-web/src/tailwind.css.
+ */
+:root,
+:root[data-theme='light'] {
+	--flixer-background: #f5f4fa;
+	--flixer-surface: #ffffff;
+	--flixer-border: #dcd9e8;
+	--flixer-primary: #6a3bc9;
+	--flixer-secondary: #4b5ed6;
+	--flixer-accent: #6d3fd0;
+	--flixer-cyan: #0e8fa0;
+	--flixer-text: #1c1b29;
+	--flixer-muted: #5f5d72;
+
+	--sl-font: 'Segoe UI', system-ui, sans-serif;
+	--sl-color-accent-low: #efe9fb;
+	--sl-color-accent: #6a3bc9;
+	--sl-color-accent-high: #4a2a8e;
+	--sl-color-white: #1c1b29;
+	--sl-color-gray-1: #2a283b;
+	--sl-color-gray-2: #434157;
+	--sl-color-gray-3: #5f5d72;
+	--sl-color-gray-4: #8d8b9e;
+	--sl-color-gray-5: #dcd9e8;
+	--sl-color-gray-6: #efedf7;
+	--sl-color-gray-7: #f5f4fa;
+	--sl-color-black: #ffffff;
+	--sl-color-bg: var(--flixer-background);
+	--sl-color-bg-nav: color-mix(in srgb, var(--flixer-surface) 85%, transparent);
+	--sl-color-bg-sidebar: var(--flixer-surface);
+	--sl-color-hairline: var(--flixer-border);
+	--sl-color-hairline-light: var(--flixer-border);
+}
+
+:root[data-theme='dark'] {
+	--flixer-background: #080811;
+	--flixer-surface: #14131d;
+	--flixer-border: #292735;
+	--flixer-primary: #7645d7;
+	--flixer-secondary: #5366e7;
+	--flixer-accent: #a789ff;
+	--flixer-cyan: #4bd9e8;
+	--flixer-text: #f4f2fb;
+	--flixer-muted: #9492a4;
+
+	--sl-color-accent-low: #231942;
+	--sl-color-accent: #7645d7;
+	--sl-color-accent-high: #a789ff;
+	--sl-color-white: #f4f2fb;
+	--sl-color-gray-1: #e4e1f0;
+	--sl-color-gray-2: #c2bfd1;
+	--sl-color-gray-3: #9492a4;
+	--sl-color-gray-4: #5e5c6e;
+	--sl-color-gray-5: #292735;
+	--sl-color-gray-6: #1c1a28;
+	--sl-color-gray-7: #14131d;
+	--sl-color-black: #080811;
+	--sl-color-bg: var(--flixer-background);
+	--sl-color-bg-nav: color-mix(in srgb, var(--flixer-surface) 80%, transparent);
+	--sl-color-bg-sidebar: var(--flixer-surface);
+	--sl-color-hairline: var(--flixer-border);
+	--sl-color-hairline-light: var(--flixer-border);
+}
+
+[data-theme='dark'] body {
+	background-image:
+		radial-gradient(60rem 30rem at 85% -10%, rgba(118, 69, 215, 0.18), transparent 60%),
+		radial-gradient(45rem 25rem at -5% 0%, rgba(83, 102, 231, 0.12), transparent 60%);
+	background-attachment: fixed;
+}
+
+header.header {
+	backdrop-filter: blur(14px);
+}
+
+.site-title img {
+	border-radius: 0.4rem;
+}
+
+.sl-markdown-content table {
+	display: table;
+	width: 100%;
+	border-radius: 0.5rem;
+	overflow: hidden;
+}
+
+.sl-markdown-content table th {
+	background: color-mix(in srgb, var(--flixer-primary) 12%, transparent);
+	text-align: left;
+}
+
+.mermaid-wrapper {
+	margin: 1.5rem 0;
+	padding: 1rem;
+	border: 1px solid var(--flixer-border);
+	border-radius: 0.5rem;
+	background: var(--flixer-surface);
+	overflow-x: auto;
+	text-align: center;
+}
+
+.mermaid-wrapper pre.mermaid {
+	margin: 0;
+	background: transparent;
+	border: none;
+}
+
+/* Landing page */
+.hero h1 {
+	font-weight: 800;
+	background: linear-gradient(110deg, #a789ff 10%, #4bd9e8 90%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 1rem;
+	max-width: 72rem;
+	margin: 0 auto;
+	padding: 0 1rem 3rem;
+}
+
+.card-flixer {
+	display: block;
+	padding: 1.25rem;
+	border: 1px solid var(--flixer-border);
+	border-radius: 0.75rem;
+	background: var(--flixer-surface);
+	color: inherit;
+	text-decoration: none;
+	transition:
+		border-color 0.15s,
+		transform 0.15s;
+}
+
+.card-flixer:hover {
+	border-color: var(--flixer-primary);
+	transform: translateY(-2px);
+	text-decoration: none;
+	color: inherit;
+}
+
+.card-flixer h3 {
+	margin: 0.25rem 0 0.4rem;
+	color: var(--flixer-accent);
+	font-size: 1.15rem;
+}
+
+.card-flixer p {
+	margin: 0;
+	color: var(--flixer-muted);
+	font-size: 0.92rem;
+}
+
+.card-flixer .tag {
+	font-size: 0.72rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--flixer-cyan);
+	font-weight: 600;
+}
+

@@ -1,0 +1,9 @@
+{/* Default to dark mode unless the user explicitly chose light mode. */}
+<script is:inline>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme = storedTheme === 'light' ? 'light' : 'dark';
+		document.documentElement.dataset.theme = theme;
+	})();
+</script>

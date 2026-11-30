@@ -1,0 +1,45 @@
+---
+title: Flixer Docs
+description: Install, run, and understand the Flixer media platform
+template: splash
+hero:
+  title: Flixer
+  tagline: Self-host your media library. Set up Flixer, add a library, and start watching.
+  image:
+    file: ../../assets/logo.svg
+    alt: Flixer
+  actions:
+    - text: Get started
+      link: /getting-started/quick-start
+      icon: right-arrow
+    - text: Get help
+      link: /operations/troubleshooting
+      variant: secondary
+---
+
+export const rawBase = import.meta.env.BASE_URL ?? '/';
+export const base = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
+export const withBase = (p) => (p.startsWith('http') ? p : `${base}${p}`);
+
+export const services = [
+  { tag: 'Backend', name: 'flixer', to: '/flixer/overview', text: 'Accounts, libraries, settings, playback authorization, and administration.' },
+  { tag: 'Web app', name: 'flixer-web', to: '/flixer-web/overview', text: 'Browse your library, manage your account, and play media.' },
+  { tag: 'Playback', name: 'flixer-streamer', to: '/flixer-streamer/overview', text: 'Delivers authorized media and handles playback conversion.' },
+  { tag: 'Library scans', name: 'flixer-indexer', to: '/flixer-indexer/overview', text: 'Finds media and adds metadata and artwork to your library.' },
+  { tag: 'Logging', name: 'flixer-logger', to: '/flixer-logger/overview', text: 'Collects structured service events for search and troubleshooting.' },
+  { tag: 'Updates', name: 'flixer-updater', to: 'https://github.com/flixermedia/flixer-updater', text: 'Handles in-dashboard updates, backups, and rollback.' },
+  { tag: 'Optional', name: 'flixer-ai', to: '/flixer-ai/overview', text: 'Adds recommendations when the optional AI profile is enabled.' },
+  { tag: 'Catalogue', name: 'flixer-plugins', to: '/flixer-plugins/overview', text: 'Official catalogue and schemas for Flixer plugins.' },
+  { tag: 'Independent', name: 'flixer-cloud', to: 'https://github.com/flixermedia/flixer-cloud', text: 'A separate public website, not part of the self-hosted server.' },
+  { tag: 'Docs', name: 'flixer-docs', to: '/ecosystem', text: 'Repository guide to the Flixer services and supporting projects.' },
+];
+
+<div class="card-grid not-content">
+  {services.map((service) => (
+    <a class="card-flixer" href={withBase(service.to)}>
+      <span class="tag">{service.tag}</span>
+      <h3>{service.name}</h3>
+      <p>{service.text}</p>
+    </a>
+  ))}
+</div>
