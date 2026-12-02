@@ -54,3 +54,10 @@ the corresponding supported Compose configuration and mount permissions; see
 Use **Admin → Logging** for searchable application events. For immediate
 container diagnostics, run `docker compose logs -f <service>` from the
 installation directory.
+
+## Platform-specific deployments
+
+- **Baremetal (Debian / Ubuntu):** Native `systemd` packages from `apt.flixer.dev` via `deploy/baremetal/install.sh`.
+- **Proxmox VE / Incus LXC:** Debian 13 container script at `deploy/proxmox/ct/flixer.sh`.
+- **Unraid:** Self-contained Compose stack for **Docker Compose Manager** (`deploy/unraid/docker-compose.yml`) and Community Applications XML templates (`deploy/unraid/templates/`), defaulting to `/mnt/user/appdata/flixer` and `/mnt/user/media`.
+- **TrueNAS SCALE (24.10+):** Self-contained YAML (`deploy/truenas/docker-compose.yml`) for **Apps → Custom App → Install via YAML**. Create `DATA_DIR` using the **Apps** (POSIX) dataset preset rather than strict SMB/NFSv4 ACLs so `data-init` can set `1000:1000` and `70:70` ownership.

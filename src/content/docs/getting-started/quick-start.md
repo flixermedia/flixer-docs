@@ -17,6 +17,9 @@ and starts the Flixer stack.
 - **Windows:** WSL 2 with Ubuntu (or another supported WSL distribution) and a
   local Docker Engine installed inside WSL. Docker Desktop is not supported by
   the Windows installer.
+- **NAS / Virtualization:** Proxmox VE LXC, Unraid (Compose Manager or CA XML
+  templates), and TrueNAS SCALE 24.10+ (Custom App YAML) are also supported; see
+  [Deployment and operations](../operations/deployment).
 
 ## Install
 
