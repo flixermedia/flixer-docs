@@ -45,10 +45,22 @@ const hasSidebar = Astro.locals.starlightRoute?.hasSidebar ?? false;
 		docker: {
 			cmd: 'curl -fsSL https://get.flixer.dev | bash',
 			hint: 'Linux & macOS with Docker Compose. Pass --no-ai to skip flixer-ai.',
+			prompt: '$',
 		},
 		baremetal: {
 			cmd: 'curl -fsSL https://raw.githubusercontent.com/flixermedia/flixer/main/deploy/baremetal/install.sh | sudo bash',
 			hint: 'Debian 12/13 or Ubuntu 22.04/24.04 (amd64 / arm64) via apt.flixer.dev.',
+			prompt: '$',
+		},
+		proxmox: {
+			cmd: 'bash -c "$(curl -fsSL https://raw.githubusercontent.com/flixermedia/flixer/main/deploy/proxmox/ct/flixer.sh)"',
+			hint: 'Creates a Debian 13 LXC container on Proxmox VE with native APT packages.',
+			prompt: '$',
+		},
+		windows: {
+			cmd: 'Invoke-WebRequest -UseBasicParsing https://get.flixer.dev/install.ps1 -OutFile install-flixer.ps1; powershell -ExecutionPolicy Bypass -File .\\install-flixer.ps1',
+			hint: 'Runs Flixer inside WSL 2 with a local Docker Engine.',
+			prompt: '>',
 		},
 	};
 	let activeInstallMode = 'docker';
@@ -59,14 +71,21 @@ const hasSidebar = Astro.locals.starlightRoute?.hasSidebar ?? false;
 	document.querySelectorAll<HTMLButtonElement>('[data-docs-tab]').forEach((btn) => {
 		btn.addEventListener('click', () => {
 			const mode = btn.dataset.docsTab ?? 'docker';
+			const entry = installModes[mode] ?? installModes.docker;
 			activeInstallMode = mode;
 			document.querySelectorAll<HTMLButtonElement>('[data-docs-tab]').forEach((b) => {
 				const on = b.dataset.docsTab === mode;
 				b.classList.toggle('on', on);
 				b.setAttribute('aria-selected', String(on));
 			});
-			if (codeEl) codeEl.innerHTML = `<span class="prompt">$</span> ${installModes[mode].cmd}`;
-			if (hintEl) hintEl.textContent = installModes[mode].hint;
+			if (codeEl) {
+				codeEl.replaceChildren();
+				const p = document.createElement('span');
+				p.className = 'prompt';
+				p.textContent = entry.prompt;
+				codeEl.append(p, ' ' + entry.cmd);
+			}
+			if (hintEl) hintEl.textContent = entry.hint;
 		});
 	});
 

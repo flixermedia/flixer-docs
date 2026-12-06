@@ -143,21 +143,19 @@ export const services = [
 
     <div class="flixer-term">
       <div class="flixer-term-bar">
-        <span>Linux / macOS (Docker)</span>
-        <span>get.flixer.dev</span>
         <div class="flixer-term-tabs" role="tablist">
           <button role="tab" type="button" aria-selected="true" class="on" data-docs-tab="docker">Docker</button>
-          <button role="tab" type="button" aria-selected="false" data-docs-tab="baremetal">Baremetal</button>
+          <button role="tab" type="button" aria-selected="false" data-docs-tab="baremetal">APT</button>
+          <button role="tab" type="button" aria-selected="false" data-docs-tab="proxmox">Proxmox</button>
+          <button role="tab" type="button" aria-selected="false" data-docs-tab="windows">WSL 2</button>
         </div>
         <button class="flixer-term-copy" type="button" id="docs-copy-btn">Copy</button>
       </div>
-      <pre><code>$ curl -fsSL https://get.flixer.dev | bash</code></pre>
       <pre><code id="docs-install-code"><span class="prompt">$</span> {'curl -fsSL https://get.flixer.dev | bash'}</code></pre>
       <p class="flixer-term-hint" id="docs-install-hint">Linux &amp; macOS with Docker Compose. Pass --no-ai to skip flixer-ai.</p>
       <div class="flixer-term-foot">
         <a href={withBase('/getting-started/quick-start')}>Full installation guide →</a>
-        <span>Windows WSL 2, Baremetal &amp; Proxmox supported</span>
-        <span>Windows WSL 2 &amp; Proxmox LXC supported</span>
+        <span>Docker, APT, Proxmox &amp; WSL 2</span>
       </div>
     </div>
 
